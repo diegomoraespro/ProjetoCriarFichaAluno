@@ -1,0 +1,230 @@
+/* --- GERAL E PALETA DE CORES --- */
+:root {
+    --cor-fundo: #f4f7f9;
+    --cor-branco: #ffffff;
+    --cor-primaria: #0d6efd;
+    --cor-secundaria: #6c757d;
+    --cor-sucesso: #198754;
+    --cor-perigo: #dc3545;
+    --cor-aviso: #ffc107;
+    --cor-texto: #212529;
+    --cor-borda: #dee2e6;
+    --cor-header-tabela: #343a40;
+    --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* --- BARRA DE NAVEGAÇÃO (usando suas classes) --- */
+/* --- BARRA DE NAVEGAÇÃO --- */
+.navbar {
+    background-color: #212529; /* Um tom de cinza escuro, quase preto */
+    width: 100%;
+    height: 65px;
+    display: flex;
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-bottom: 3px solid var(--cor-primaria); /* Linha azul na base */
+}
+
+/* Container para limitar a largura do conteúdo da navbar */
+.navbar .collapse.navbar-collapse {
+    width: 100%;
+    max-width: 1200px; /* Largura máxima para telas grandes */
+    display: flex;
+    justify-content: space-between; /* Espaça o logo e os links */
+    align-items: center;
+    padding: 0 1rem;
+}
+
+/* Adicionando um 'logo' antes do menu para preencher o espaço */
+.navbar .collapse.navbar-collapse::before {
+    content: 'Xtreme Gym'; /* Nome do ginásio */
+    color: var(--cor-branco);
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.navbar .navbar-nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-item {
+    margin-left: 1.5rem; /* Espaçamento entre os links */
+}
+
+.navbar .nav-link {
+    color: #ced4da; /* Cinza claro para os links */
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 4px;
+    position: relative; /* Necessário para o pseudo-elemento ::after */
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: var(--cor-branco); /* Link fica branco ao passar o mouse */
+}
+
+/* Efeito de sublinhado animado */
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--cor-primaria);
+    transform: scaleX(0); /* Começa invisível */
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-item.active .nav-link::after {
+    transform: scaleX(1); /* Anima para a largura total */
+    transform-origin: bottom left;
+}/* --- LAYOUT PRINCIPAL --- */
+main {
+    padding: 2rem;
+}
+
+/* --- FORMULÁRIOS CARD-LIKE (Aplicando estilo direto nas tags <form>) --- */
+form.form-exercicio, form.Filtro, form.Filtro2 {
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+    padding: 1.5rem;
+    box-shadow: var(--sombra-card);
+    margin-bottom: 1.5rem;
+    /* Usando flexbox no próprio formulário para alinhar os itens lado a lado */
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+form.form-exercicio .input-group, form.form-exercicio .button-group {
+    display: contents; /* Faz os divs internos "desaparecerem" para o flexbox do form pai */
+}
+
+/* --- ESTILOS DE COMPONENTES DE FORMULÁRIO --- */
+.label-form, .label-form2 {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+input.form-input, input.form-control, input#inpFiltrar, select.combobox-basico {
+    flex-grow: 1; /* Faz o input crescer para ocupar o espaço */
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input.form-input:focus, input.form-control:focus, input#inpFiltrar:focus, select.combobox-basico:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+a {
+    text-decoration: none;
+}
+/* --- BOTÕES --- */
+.btn {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: opacity 0.3s, background-color 0.3s;
+    white-space: nowrap;
+    color: white;
+    text-decoration: none;
+}
+.btn:hover {
+    opacity: 0.85;
+}
+.btn-info { background-color: #0dcaf0; }
+.btn-primary { background-color: var(--cor-primaria); }
+.btn-success { background-color: var(--cor-sucesso); }
+.btn-danger { background-color: var(--cor-perigo); }
+.btn-warning { background-color: var(--cor-aviso); color: black; }
+.btn-sm { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
+
+/* --- TABELAS LADO A LADO --- */
+.form-grid {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+.form-grid .table {
+    flex: 1; /* Faz as tabelas dividirem o espaço igualmente */
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    box-shadow: var(--sombra-card);
+    border: 1px solid var(--cor-borda);
+    padding: 1rem; /* Espaçamento interno para o "card" da tabela */
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table th, .table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+.table thead.thead-dark th {
+    background-color: var(--cor-header-tabela);
+    color: var(--cor-branco);
+    border-bottom: 2px solid var(--cor-primaria);
+}
+.table tbody tr:nth-of-type(even) {
+    background-color: #f8f9fa;
+}
+.table tbody tr:hover {
+    background-color: #e9ecef;
+}
+.opcoes-cell {
+    text-align: right;
+}
+/*
+ * CSS que recria a funcionalidade básica de .row e .col-6 do Bootstrap
+ */
+
+.row-2 {
+    display: flex;       /* Alinha os itens filhos (as colunas) lado a lado */
+    flex-wrap: wrap;     /* Permite que as colunas quebrem para a linha de baixo se não houver espaço */
+    width: 100%;         /* Garante que a linha ocupe toda a largura disponível */
+}
+
+.col-6-2 {
+    width: 50%;          /* Define a largura da coluna para 50% da linha (.row) */
+    padding-left: 15px;  /* Adiciona um espaçamento à esquerda (gutter) */
+    padding-right: 15px; /* Adiciona um espaçamento à direita (gutter) */
+    box-sizing: border-box; /* ESSENCIAL: Faz com que o padding não aumente a largura total da coluna */
+}
+
+
+
+a {
+    text-decoration: none;
+}
+
+/* Garante que o sublinhado também não apareça ao passar o mouse */
+a:hover {
+    text-decoration: none;
+}

@@ -1,0 +1,170 @@
+/* style2.css - Versão Completa e Corrigida */
+
+/* --- GERAL E PALETA DE CORES (A PARTE QUE FALTAVA) --- */
+:root {
+    --cor-fundo: #f4f7f9;
+    --cor-branco: #ffffff;
+    --cor-primaria: #0d6efd;
+    --cor-secundaria: #6c757d;
+    --cor-sucesso: #198754;
+    --cor-perigo: #dc3545;
+    --cor-aviso: #ffc107;
+    --cor-texto: #212529;
+    --cor-borda: #dee2e6;
+    --cor-header-tabela: #343a40;
+    --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* --- BARRA DE NAVEGAÇÃO COMPLETA (DO SEU ARQUIVO ORIGINAL) --- */
+.navbar {
+    background-color: #212529;
+    width: 100%;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+.navbar .collapse.navbar-collapse {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.navbar .collapse.navbar-collapse::before {
+    content: 'Xtreme Gym';
+    color: var(--cor-branco);
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.navbar .navbar-nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-item {
+    margin-left: 1.5rem;
+}
+
+.navbar .nav-link {
+    color: #ced4da;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 4px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: var(--cor-branco);
+}
+
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--cor-primaria);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-item.active .nav-link::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* --- LAYOUT PRINCIPAL (NOVO) --- */
+main { /* Renomeado de .main-container para main, para corresponder ao seu HTML */
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.botoes-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.tabelas-container {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.coluna {
+    flex: 1;
+    min-width: 0;
+}
+
+/* --- COMPONENTES (BOTÕES E TABELAS) --- */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: white;
+    background-color: var(--cor-perigo);
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-remover {
+    background-color: var(--cor-perigo);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: var(--sombra-card);
+    overflow: hidden;
+}
+
+/* DEPOIS */
+.tabela th, .tabela td {
+    padding: 1rem 1.2rem; /* <-- Mais espaçamento interno (linhas mais altas) */
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+    font-size: 0.8rem;    /* <-- Texto um pouco maior */
+}
+
+.tabela thead th {
+    padding-right: 5rem;
+    padding-left: 5rem;
+    background-color: var(--cor-header-tabela);
+    color: var(--cor-branco);
+}
+
+.tabela tbody tr:last-child td {
+    border-bottom: none;
+}
